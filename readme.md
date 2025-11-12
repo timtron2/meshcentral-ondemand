@@ -1,10 +1,10 @@
 # MeshCentral via Fargate (public IP) + Route 53 Auto‑Update (Zero‑ALB)
 
-**Goal**: Self‑host MeshCentral with a **public Fargate task** that you start/stop on demand. A **DNS lookup** to `support.<your-domain>` triggers **auto‑start**, Lambda updates the **Route 53 A record** to the task’s public IP, and an **idle-stop** job shuts the service down to save cost. No ALB.
+**Goal**: Self‑host MeshCentral with a **public Fargate task** that automatically starts/stops on demand. A **DNS lookup** to `support.<your-domain>` triggers **auto‑start**, Lambda updates the **Route 53 A record** to the task’s public IP, and an **idle-stop** job shuts the service down to save cost. No ALB.
 
 ---
 
-## 1) Architecture (Option A – Recommended)
+## 1) Architecture
 
 * **ECS/Fargate Service**: 1 task running `ylianst/meshcentral`, container port **443**, public IP enabled.
 * **Persistence** (optional but recommended): **EFS** mount at `/meshcentral/meshcentral-data` to keep NeDB/certs.
